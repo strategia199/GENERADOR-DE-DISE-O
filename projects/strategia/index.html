@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StrategIA - Automatización y marketing con IA</title>
+  <meta name="description" content="StrategIA combina marketing digital y automatización con inteligencia artificial para hacer crecer tu negocio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #1E3A5F;
+      --color-on-primary: #FFFFFF;
+      --color-secondary: #2563EB;
+      --color-accent: #A16207;
+      --color-background: #F8FAFC;
+      --color-foreground: #0F172A;
+      --color-muted: #E9EEF5;
+      --color-border: #CBD5E1;
+      --color-focus: #1E3A5F;
+      --radius: 12px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--color-foreground);
+      background: var(--color-background);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-family: "Outfit", system-ui, sans-serif; line-height: 1.2; margin: 0 0 .5em; color: var(--color-primary); }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 700; }
+    h2 { font-size: clamp(1.6rem, 3.5vw, 2.25rem); font-weight: 600; }
+    h3 { font-size: 1.2rem; font-weight: 600; }
+    p { margin: 0 0 1em; }
+    a { color: var(--color-secondary); }
+    img, svg { max-width: 100%; display: block; }
+
+    :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; border-radius: 4px; }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; background: var(--color-primary); color: var(--color-on-primary);
+      padding: .5rem 1rem; border-radius: 8px; z-index: 100;
+    }
+    .skip-link:focus { left: 8px; }
+
+    .container { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+    section { padding: clamp(3rem, 8vw, 5rem) 0; }
+    .eyebrow {
+      font-family: "Outfit", sans-serif; font-weight: 600; font-size: .85rem;
+      letter-spacing: .08em; text-transform: uppercase; color: var(--color-accent);
+    }
+    .lead { font-size: 1.125rem; color: #334155; max-width: 60ch; }
+
+    /* Header */
+    header.site {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(248, 250, 252, .95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 1rem; }
+    .brand { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 1.35rem; color: var(--color-primary); text-decoration: none; }
+    .brand span { color: var(--color-secondary); }
+    nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+    nav a { color: var(--color-foreground); text-decoration: none; font-weight: 500; }
+    nav a:hover { color: var(--color-secondary); text-decoration: underline; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      padding: .85rem 1.5rem; border-radius: 999px; font-weight: 600; font-family: "Outfit", sans-serif;
+      text-decoration: none; border: 2px solid transparent; cursor: pointer;
+      transition: transform .2s ease, background-color .2s ease, color .2s ease;
+    }
+    .btn-primary { background: var(--color-primary); color: var(--color-on-primary); }
+    .btn-primary:hover { background: #163052; transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--color-primary); border-color: var(--color-primary); }
+    .btn-ghost:hover { background: var(--color-muted); }
+
+    /* Hero */
+    .hero { padding: clamp(3.5rem, 9vw, 6rem) 0; background: linear-gradient(180deg, #fff 0%, var(--color-background) 100%); }
+    .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+    .hero .cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+    .hero-card {
+      background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius);
+      padding: 1.5rem; box-shadow: 0 10px 30px rgba(15, 23, 42, .06);
+    }
+    .hero-card ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .9rem; }
+    .hero-card li { display: flex; gap: .75rem; align-items: flex-start; }
+    .check {
+      flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%;
+      background: var(--color-muted); color: var(--color-secondary);
+      display: grid; place-items: center; font-weight: 700;
+    }
+
+    /* Grids */
+    .grid { display: grid; gap: 1.25rem; }
+    .card {
+      background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius);
+      padding: 1.5rem; transition: transform .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--color-secondary); }
+    .card-feature {
+      background: var(--color-primary); color: #E2E8F0; border-color: var(--color-primary);
+      box-shadow: 0 18px 40px rgba(30, 58, 95, .22);
+    }
+    .card-feature h3 { color: #fff; }
+    .card-feature .icon { background: rgba(255, 255, 255, .12); color: #FCD34D; }
+    .card-feature:hover { border-color: #FCD34D; }
+    .icon {
+      width: 44px; height: 44px; border-radius: 10px; background: var(--color-muted);
+      color: var(--color-primary); display: grid; place-items: center; margin-bottom: 1rem;
+    }
+    .icon svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .steps { counter-reset: step; }
+    .step { position: relative; padding-left: 3.25rem; }
+    .step::before {
+      counter-increment: step; content: counter(step);
+      position: absolute; left: 0; top: 0; width: 2.25rem; height: 2.25rem; border-radius: 50%;
+      background: var(--color-primary); color: #fff; display: grid; place-items: center;
+      font-family: "Outfit", sans-serif; font-weight: 700;
+    }
+
+    .band { background: var(--color-primary); color: #fff; }
+    .band h2, .band h3 { color: #fff; }
+    .band .lead { color: #E2E8F0; }
+
+    /* Form */
+    form.contact { display: grid; gap: 1rem; max-width: 560px; }
+    label { display: grid; gap: .35rem; font-weight: 500; }
+    input, select, textarea {
+      font: inherit; padding: .75rem .9rem; border: 1px solid var(--color-border); border-radius: 8px;
+      background: #fff; color: var(--color-foreground); width: 100%;
+    }
+    input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 1px; }
+    .note { font-size: .9rem; color: #475569; }
+
+    footer { padding: 2rem 0; border-top: 1px solid var(--color-border); color: #475569; font-size: .95rem; }
+
+    /* Breakpoints */
+    @media (min-width: 720px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .card-feature { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; justify-content: center; padding: 2.5rem; }
+      .card-feature p { font-size: 1.1rem; max-width: 38ch; }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid { grid-template-columns: 1.15fr .85fr; }
+    }
+    @media (max-width: 719px) {
+      nav ul { display: none; }
+    }
+
+    /* Motion: respect user preference */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site">
+    <div class="container nav">
+      <a class="brand" href="#inicio">Strategi<span>A</span></a>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary" href="#contacto">Agenda una llamada</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Marketing + automatización con IA</p>
+          <h1>Más clientes, con menos trabajo manual</h1>
+          <p class="lead">StrategIA diseña, publica y optimiza tu marketing en Meta y TikTok, y automatiza la atención y el seguimiento de tus prospectos con inteligencia artificial.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contacto">Quiero una estrategia</a>
+            <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Qué incluye">
+          <ul>
+            <li><span class="check" aria-hidden="true">✓</span><span>Parrillas de contenido mensuales para redes</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Campañas de anuncios en Meta Ads y TikTok Ads</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Chatbots y seguimiento automático de prospectos</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Reportes claros de lo que funciona y lo que no</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="servicios" aria-labelledby="servicios-titulo">
+      <div class="container">
+        <p class="eyebrow">Servicios</p>
+        <h2 id="servicios-titulo">Todo lo que necesitas para crecer en digital</h2>
+        <p class="lead">Un solo equipo para estrategia, creatividad, anuncios y automatización.</p>
+
+        <div class="grid grid-3" style="margin-top:2rem">
+          <article class="card card-feature">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>
+            </div>
+            <h3>Anuncios en Meta y TikTok</h3>
+            <p>Creamos, lanzamos y optimizamos campañas con presupuesto controlado y pruebas de creativos. Es el servicio que más se nota en tus resultados, así que lo cuidamos semana a semana.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+            </div>
+            <h3>Parrillas de contenido</h3>
+            <p>Calendario mensual de publicaciones para Facebook, Instagram y TikTok, con piezas listas para aprobar.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v3M5 9h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM9 14h.01M15 14h.01"/></svg>
+            </div>
+            <h3>Chatbots con IA</h3>
+            <p>Atención 24/7 en tu sitio y WhatsApp, que responde preguntas frecuentes y pasa a tu equipo los casos importantes.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <h3>Seguimiento de prospectos</h3>
+            <p>Mensajes automáticos en el momento correcto para no perder a quien ya mostró interés.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16v12H5.2L4 17.2zM8 9h8M8 12h5"/></svg>
+            </div>
+            <h3>Landing pages y formularios</h3>
+            <p>Páginas que cargan rápido, se ven bien en el celular y envían cada registro a tu CRM.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l3-3 3 3 5-6"/></svg>
+            </div>
+            <h3>Reportes y estrategia</h3>
+            <p>Seguimiento de métricas con un resumen simple cada semana y ajustes basados en datos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proceso" class="band" aria-labelledby="proceso-titulo">
+      <div class="container">
+        <p class="eyebrow" style="color:#FCD34D">Proceso</p>
+        <h2 id="proceso-titulo">Cómo trabajamos contigo</h2>
+        <p class="lead">Empezamos con un diagnóstico corto y avanzamos por etapas que puedes aprobar.</p>
+
+        <ol class="steps grid grid-3" style="list-style:none; padding:0; margin-top:2rem">
+          <li class="step">
+            <h3>Diagnóstico</h3>
+            <p>Revisamos tu oferta, tu audiencia y lo que ya haces en redes y anuncios.</p>
+          </li>
+          <li class="step">
+            <h3>Estrategia</h3>
+            <p>Definimos canales, mensajes y automatizaciones, con metas y presupuesto claros.</p>
+          </li>
+          <li class="step">
+            <h3>Ejecución y mejora</h3>
+            <p>Lanzamos, medimos cada semana y ajustamos lo que no funciona.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contacto" aria-labelledby="contacto-titulo">
+      <div class="container grid grid-2" style="align-items:start; gap:3rem">
+        <div>
+          <p class="eyebrow">Contacto</p>
+          <h2 id="contacto-titulo">Platiquemos sobre tu negocio</h2>
+          <p class="lead">Cuéntanos qué quieres lograr y te respondemos con los siguientes pasos. Sin compromiso.</p>
+        </div>
+
+        <form class="contact" action="#" method="post">
+          <label>
+            Nombre
+            <input name="nombre" type="text" autocomplete="name" required>
+          </label>
+          <label>
+            Correo electrónico
+            <input name="correo" type="email" autocomplete="email" required>
+          </label>
+          <label>
+            Empresa (opcional)
+            <input name="empresa" type="text" autocomplete="organization">
+          </label>
+          <label>
+            ¿Qué te interesa?
+            <select name="interes" required>
+              <option value="">Selecciona una opción</option>
+              <option>Anuncios en Meta o TikTok</option>
+              <option>Parrillas de contenido</option>
+              <option>Chatbot o automatización</option>
+              <option>Todo lo anterior</option>
+            </select>
+          </label>
+          <label>
+            Mensaje
+            <textarea name="mensaje" rows="4"></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Enviar</button>
+          <p class="note">Pendiente conectar este formulario a tu CRM o correo antes de publicar.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© StrategIA. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>
